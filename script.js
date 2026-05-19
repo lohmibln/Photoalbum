@@ -1,4 +1,4 @@
-// photo data array
+// Photo data array with title and accessible alt text
 const PHOTOS = [
     { title: "Schwarze Katze", url: "img/cat_black.jpg", alt: "Schwarze Katze die nach oben schaut" },
     { title: "Orange Katze", url: "img/cat_orange_laying.jpg", alt: "Orange Katze die auf Bett liegt" },
@@ -16,34 +16,47 @@ const PHOTOS = [
 
 let currentIndex = 0;
 
-/**
- * Toggles between light and dark mode 
- */
-document.getElementById("darkmode-toggle").addEventListener("change", function() {
-    if (this.checked) {
-        document.body.classList.add("light-mode");
-    } else {
-        document.body.classList.remove("light-mode");
-    }
-});
+function init() {
+    setEventListeners();
+    renderGallery();
+}
 
 /**
- renders all photos as clickable thumbnail images in the gallery section.
+ * Registers all eventlisteners
+ */
+function setEventListeners() {
+    document.getElementById("darkmode-toggle").addEventListener("change", function() {
+        if (this.checked) {
+            document.body.classList.add("light-mode");
+        } else {
+            document.body.classList.remove("light-mode");
+        }
+    });
+
+    document.getElementById("overlay").addEventListener("click", function(e) {
+        if (e.target === this) {
+            closeOverlay();
+        }
+    });
+}
+
+/**
+Renders all photos as clickable buttons with images in the gallery.
  */
 function renderGallery() {
     const gallery = document.getElementById("gallery");
 
     for (let i = 0; i < PHOTOS.length; i++) {
-        const img = document.createElement("img");
-        img.src = PHOTOS[i].url;
-        img.alt = PHOTOS[i].alt;
-        img.onclick = function() { openOverlay(i); };
-        gallery.appendChild(img);
+        gallery.innerHTML += `
+            <button onclick="openOverlay(${i})" aria-label="${PHOTOS[i].alt}">
+                <img src="${PHOTOS[i].url}" alt="${PHOTOS[i].alt}">
+            </button>
+        `;
     }
 }
 
 /**
-opens the detail dialog overlay and displays the selected photo.
+ Opens the detail dialog overlay.
  */
 function openOverlay(index) {
     currentIndex = index;
@@ -53,7 +66,7 @@ function openOverlay(index) {
 }
 
 /**
-updates the dialog content to reflect the currently selected photo.
+ * Updates the dialog content to reflect the currently selected photo.
  */
 function updateOverlay() {
     document.getElementById("popup-img").src = PHOTOS[currentIndex].url;
@@ -64,14 +77,14 @@ function updateOverlay() {
 }
 
 /**
-Closes the detail dialog overlay.
+ * Closes the detail dialog overlay.
  */
 function closeOverlay() {
     document.getElementById("overlay").close();
 }
 
 /**
-Navigates to the previous photo in the gallery
+ * Navigates to the previous photo in the gallery.
  */
 function prevPhoto() {
     if (currentIndex > 0) {
@@ -83,7 +96,7 @@ function prevPhoto() {
 }
 
 /**
-Navigates to the next photo in the gallery.
+  Navigates to the next photo in the gallery.
  */
 function nextPhoto() {
     if (currentIndex < PHOTOS.length - 1) {
@@ -93,14 +106,3 @@ function nextPhoto() {
     }
     updateOverlay();
 }
-
-/**
-Closes the dialog when the user clicks on the backdrop
- */
-document.getElementById("overlay").addEventListener("click", function(e) {
-    if (e.target === this) {
-        closeOverlay();
-    }
-});
-
-renderGallery();

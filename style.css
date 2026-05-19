@@ -58,7 +58,7 @@ body {
     transition: background-color 0.3s, color 0.3s;
 }
 
-/* Visually hidden for accessability */
+/* Visually hidden — accessible but not visible */
 .visually-hidden {
     position: absolute;
     width: 1px;
@@ -220,24 +220,31 @@ h1 {
     pointer-events: none;
 }
 
+#gallery button {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
 #gallery img {
     width: 150px;
     height: 150px;
     object-fit: cover;
     border-radius: var(--border-radius-image);
-    cursor: pointer;
     border: 2px solid var(--color-border);
-    pointer-events: auto;
+    display: block;
     transition: opacity 400ms;
 }
 
 /* Second row offset */
-#gallery img:nth-child(8) {
+#gallery button:nth-child(8) {
     grid-column-start: 2;
 }
 
 /* Gallery focus effect */
-#gallery:has(img:hover) img:not(:hover) {
+#gallery:has(button:hover) button:not(:hover) img {
     opacity: 0.1;
 }
 
@@ -330,6 +337,9 @@ dialog::backdrop {
 
 #popup-img {
     width: 100%;
+    height: 600px;
+    border-radius: 8px;
+    object-fit: contain;
     border-radius: 8px;
 }
 
@@ -342,6 +352,11 @@ dialog::backdrop {
     align-items: center;
     gap: var(--spacing-medium);
     margin-top: 16px;
+}
+
+#popup-counter {
+    min-width: 50px;
+    text-align: center;
 }
 
 .popup-nav button {
@@ -366,11 +381,14 @@ dialog::backdrop {
         pointer-events: none;
     }
 
+    #gallery button {
+        pointer-events: auto;
+    }
+
     #gallery img {
         width: 100%;
         height: auto;
         aspect-ratio: 1;
-        pointer-events: auto;
     }
 
     dialog {
@@ -410,14 +428,13 @@ dialog::backdrop {
         height: auto;
         aspect-ratio: 1;
         object-fit: cover;
-        pointer-events: auto;
     }
 
-    #gallery img:nth-child(8) {
+    #gallery button:nth-child(8) {
         grid-column-start: auto;
     }
 
-    #gallery:has(img:hover) img:not(:hover) {
+    #gallery:has(button:hover) button:not(:hover) img {
         opacity: 1;
     }
 
