@@ -1,5 +1,5 @@
 /* ========================
-    Dark Mode 
+    Dark Mode (default)
    ======================== */
 :root {
     --color-background: #06171E;
@@ -20,7 +20,7 @@
 }
 
 /* ========================
-   Light Mode 
+   Light Mode
    ======================== */
 body.light-mode {
     --color-background: #f0f4f8;
@@ -56,6 +56,16 @@ body {
     min-height: 100vh;
     overflow-x: hidden;
     transition: background-color 0.3s, color 0.3s;
+}
+
+/* Visually hidden for accessability */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
 }
 
 /* ========================
@@ -96,6 +106,7 @@ header {
 
 /* ========================
    Dark/Light Mode Toggle
+   Credit: https://codepen.io/gvissing/pen/OJvxoJq
    ======================== */
 .toggle-wrapper {
     display: flex;
@@ -103,10 +114,12 @@ header {
 }
 
 #darkmode-toggle {
-    width: 0;
-    height: 0;
-    visibility: hidden;
     position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
 }
 
 #darkmode-toggle + label {
@@ -273,7 +286,7 @@ footer {
 }
 
 /* ========================
-   Dialog / Overlay  Desktop
+   Dialog / Overlay Desktop
    ======================== */
 dialog {
     background-color: var(--color-surface);
@@ -318,13 +331,6 @@ dialog::backdrop {
 #popup-img {
     width: 100%;
     border-radius: 8px;
-}
-
-#popup-caption {
-    font-size: 0.85rem;
-    color: var(--color-footer-text);
-    margin-top: 8px;
-    text-align: center;
 }
 
 /* ========================
@@ -460,10 +466,6 @@ dialog::backdrop {
         height: 100%;
         object-fit: contain;
         border-radius: 0;
-    }
-
-    #popup-caption {
-        display: none;
     }
 
     .popup-nav {

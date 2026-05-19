@@ -1,4 +1,4 @@
-// Photo data array with title and accessible alt text
+// photo data array
 const PHOTOS = [
     { title: "Schwarze Katze", url: "img/cat_black.jpg", alt: "Schwarze Katze die nach oben schaut" },
     { title: "Orange Katze", url: "img/cat_orange_laying.jpg", alt: "Orange Katze die auf Bett liegt" },
@@ -28,8 +28,7 @@ document.getElementById("darkmode-toggle").addEventListener("change", function()
 });
 
 /**
- * Renders all photos as clickable thumbnail images in the gallery section.
- * Each image receives an onclick handler to open the detail overlay
+ renders all photos as clickable thumbnail images in the gallery section.
  */
 function renderGallery() {
     const gallery = document.getElementById("gallery");
@@ -44,7 +43,7 @@ function renderGallery() {
 }
 
 /**
- * Opens the detail dialog overlay and displays the selected photo.
+opens the detail dialog overlay and displays the selected photo.
  */
 function openOverlay(index) {
     currentIndex = index;
@@ -54,7 +53,7 @@ function openOverlay(index) {
 }
 
 /**
- * Updates the dialog content to reflect the currently selected photo.
+updates the dialog content to reflect the currently selected photo.
  */
 function updateOverlay() {
     document.getElementById("popup-img").src = PHOTOS[currentIndex].url;
@@ -65,14 +64,14 @@ function updateOverlay() {
 }
 
 /**
- * Closes the detail dialog overlay.
+Closes the detail dialog overlay.
  */
 function closeOverlay() {
     document.getElementById("overlay").close();
 }
 
 /**
- * Navigates to the previous photo in the gallery
+Navigates to the previous photo in the gallery
  */
 function prevPhoto() {
     if (currentIndex > 0) {
@@ -84,7 +83,7 @@ function prevPhoto() {
 }
 
 /**
- * Navigates to the next photo in the gallery.
+Navigates to the next photo in the gallery.
  */
 function nextPhoto() {
     if (currentIndex < PHOTOS.length - 1) {
@@ -96,7 +95,7 @@ function nextPhoto() {
 }
 
 /**
- * Closes the dialog when the user clicks on the backdrop
+Closes the dialog when the user clicks on the backdrop
  */
 document.getElementById("overlay").addEventListener("click", function(e) {
     if (e.target === this) {

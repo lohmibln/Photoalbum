@@ -20,8 +20,9 @@
 
             <!-- Dark/Light Mode Toggle found at: https://codepen.io/gvissing/pen/OJvxoJq -->
             <div class="toggle-wrapper">
-                <input type="checkbox" id="darkmode-toggle" aria-label="Dark/Light Mode umschalten">
+                <input type="checkbox" id="darkmode-toggle">
                 <label for="darkmode-toggle">
+                    <span class="visually-hidden">Dark/Light Mode umschalten</span>
                     <svg class="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 496" aria-hidden="true">
                         <rect x="152.994" y="58.921" transform="matrix(0.3827 0.9239 -0.9239 0.3827 168.6176 -118.5145)" width="40.001" height="16"/>
                         <rect x="46.9" y="164.979" transform="matrix(0.9239 0.3827 -0.3827 0.9239 71.29 -12.4346)" width="40.001" height="16"/>
@@ -78,7 +79,7 @@
             </header>
             <figure>
                 <img id="popup-img" src="" alt="">
-                <figcaption id="popup-caption"></figcaption>
+                <figcaption id="popup-caption" class="visually-hidden"></figcaption>
             </figure>
             <nav class="popup-nav" aria-label="Foto Navigation">
                 <button onclick="prevPhoto()" aria-label="Vorheriges Foto">←</button>
